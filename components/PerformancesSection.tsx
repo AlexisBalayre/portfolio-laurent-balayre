@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { FaHandshake, FaRegCalendarAlt } from 'react-icons/fa';
+import { FaHandshake, FaRegCalendarAlt } from "react-icons/fa";
 
 interface Success {
   name: string;
@@ -15,35 +15,42 @@ interface Success {
   };
 }
 
+const LogoChip = ({ src, alt }: { src: string; alt: string }) => (
+  <span className="inline-flex items-center justify-center rounded-lg logo-tile ring-1 ring-black/5 p-2.5 h-14 w-20">
+    <Image src={src} alt={alt} width={72} height={40} className="object-contain max-h-9 w-auto" />
+  </span>
+);
+
 const PerformanceCard = ({ success }: { success: Success }) => {
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 flex flex-col h-full">
-      <div className="mb-3">
-        <h3 className="text-xl font-bold">{success.name}</h3>
-        <div className="flex items-center text-gray-600">
-          <FaRegCalendarAlt className="mr-1" />
-          <span>{success.year}</span>
+    <div className="rounded-2xl border border-white/8 bg-surface p-6 flex flex-col h-full transition-all duration-300 hover:border-line hover:-translate-y-1 shadow-luxe-sm">
+      <div className="flex items-start justify-between mb-3">
+        <div>
+          <h3 className="font-display text-xl font-semibold text-white">{success.name}</h3>
+          <div className="flex items-center text-muted text-sm mt-1">
+            <FaRegCalendarAlt className="mr-1.5" />
+            <span>{success.year}</span>
+          </div>
         </div>
+        {success.icon}
       </div>
-      <div className="mb-3">
-        <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">
-          {success.highlight}
-        </span>
-      </div>
-      <p className="text-sm text-gray-600 mb-4 flex-grow">{success.description}</p>
+      <span className="self-start rounded-full border border-line bg-gold/10 text-gold-soft text-xs font-medium px-3 py-1 mb-4">
+        {success.highlight}
+      </span>
+      <p className="text-sm text-ink/70 mb-5 flex-grow leading-relaxed">{success.description}</p>
       <div className="mt-auto">
-        <div className="flex items-center space-x-2 mb-2">
-          <Image src={success.logo} alt={success.name} width={80} height={80} />
+        <div className="flex items-center gap-3">
+          <LogoChip src={success.logo} alt={`${success.name} logo`} />
           {success.acquirer && (
             <>
-              <FaHandshake className="text-green-500 text-3xl mx-2" />
-              <Image src={success.acquirer.logo} alt={success.acquirer.name} width={80} height={80} />
+              <FaHandshake className="text-success text-2xl shrink-0" />
+              <LogoChip src={success.acquirer.logo} alt={`${success.acquirer.name} logo`} />
             </>
           )}
         </div>
         {success.acquirer && (
-          <div className="text-right">
-            <span className="text-xs text-gray-500">Acquired by {success.acquirer.name}</span>
+          <div className="mt-3 text-right">
+            <span className="text-xs text-muted">Acquired by {success.acquirer.name}</span>
           </div>
         )}
       </div>
@@ -56,14 +63,14 @@ interface PerformancesSectionProps {
 }
 
 export const PerformancesSection: React.FC<PerformancesSectionProps> = ({ successStories }) => (
-  <section className="mb-20">
-    <div className="container mx-auto px-4">
-      <h2 className="text-4xl font-bold text-center mb-8">Performance</h2>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {successStories.map((success, index) => (
-          <PerformanceCard key={index} success={success} />
-        ))}
-      </div>
+  <section className="mb-8">
+    <h2 className="font-display font-semibold text-3xl md:text-4xl text-center text-white mb-10">
+      Performance &amp; Exits
+    </h2>
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {successStories.map((success, index) => (
+        <PerformanceCard key={index} success={success} />
+      ))}
     </div>
   </section>
 );

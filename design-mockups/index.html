@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laurent Balayre — Design Mockups</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:ui-sans-serif,system-ui,sans-serif;background:#0a0a0a;color:#fff;height:100vh;display:flex;flex-direction:column}
+  .bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#141414;border-bottom:1px solid #262626;flex-shrink:0}
+  .bar b{margin-right:14px;font-size:.92rem;letter-spacing:.02em}
+  .bar button{background:#1f1f1f;color:#bbb;border:1px solid #333;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:.85rem;transition:.2s}
+  .bar button:hover{color:#fff;border-color:#555}
+  .bar button.active{background:#fff;color:#000;border-color:#fff;font-weight:600}
+  .bar .hint{margin-left:auto;color:#666;font-size:.78rem}
+  iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <b>Laurent Balayre · mockups</b>
+    <button data-src="a-dark-luxe.html" class="active">A · Dark luxe editorial</button>
+    <button data-src="b-light-editorial.html">B · Light premium editorial</button>
+    <button data-src="c-bold-modern.html">C · Bold gradient modern</button>
+    <span class="hint">these are hero/portfolio mockups — not the final site</span>
+  </div>
+  <iframe id="frame" src="a-dark-luxe.html"></iframe>
+  <script>
+    const frame=document.getElementById('frame');
+    document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('.bar button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active'); frame.src=b.dataset.src;
+    }));
+  </script>
+</body>
+</html>

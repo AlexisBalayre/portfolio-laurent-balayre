@@ -1,0 +1,44 @@
+# Laurent Balayre
+
+> Laurent Balayre is a French entrepreneur and investor with 34 years of experience in the technology and digital industries. He is the founder of AS INFOR (retail software, sold to Cegid in 2007) and was the first investor in Contentsquare, now a unicorn. He has backed 25+ companies and recorded 5 successful exits.
+
+## Profile
+
+- Name: Laurent Balayre
+- Role: Entrepreneur and Investor
+- Active since: 1990
+- Education: ESME Sudria (engineering)
+- Based in: France
+- Website: https://laurent.balayre.com
+- LinkedIn: https://www.linkedin.com/in/laurentbalayre/
+- Contact: laurent@balayre.com
+- Areas of expertise: retail technology, SaaS, software publishing, startup investment, company building
+
+## Career highlights
+
+- 1990: Founded Prest Infor; developed WinMag, the first client-server store management software on Microsoft Windows 3.0.
+- 1994 to 2007: Founder & CEO of AS INFOR, publisher of the winShop retail suite. Grew it at ~25% annually; deployed in 6,000+ stores across 30 countries, translated into 12 languages. €7.6M revenue and 65 employees by 2007.
+- 2007: Sold AS INFOR to Cegid; then served as Cegid's Director of Retail.
+- 2008: Founded Hightee, a startup accelerator (SquareClock, SaasValue, Navidis, UrbanCab).
+- 2011 to 2017: Co-founded Seed4Soft, an investor club for software startups.
+- 2012: Became the first/seed investor and board member of Contentsquare (digital experience analytics; later a unicorn with a $600M Series F in 2023).
+- 2018: Founded Bizz4, creator of Bizz4Retail.
+- Present: Founder & CEO of Balayre & Co, an investment holding in tech, SaaS, hospitality and press.
+
+## Notable investments
+
+Contentsquare (2011, unicorn), AS INFOR (1994), CodinGame (2011), Cozy.io (2011), Elevo (2012), Roofstreet (2012), Tigerlily (2014), Confiant (2015), Splio (2016), Wittyfit (2016), Joli'moi (2018), Bizz4 (2019), ViiBE (2021), Gapianne (2023).
+
+## Successful exits
+
+- AS INFOR → acquired by Cegid (2007)
+- SquareClock → acquired by Dassault Systèmes
+- SaasValue → acquired by Forwork
+- Lady Cookie → acquired by La Fabrique Cookies
+- Joli'moi → acquired by Groupe Rocher
+
+## Pages
+
+- [Biography](https://laurent.balayre.com/): career path and timeline.
+- [Investments](https://laurent.balayre.com/investments): full portfolio, key metrics, and exits.
+- [AS INFOR](https://laurent.balayre.com/asinfor): the AS INFOR / winShop success story, clients, and growth.
