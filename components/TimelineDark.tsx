@@ -1,4 +1,4 @@
-// components/TimelineDark.js
+// components/TimelineDark.tsx
 import React from "react";
 import Image from "next/image";
 
@@ -13,74 +13,41 @@ interface TimelineDarkProps {
 
 const TimelineDark: React.FC<TimelineDarkProps> = ({ items }) => {
   return (
-    <div className="container mx-auto">
-      <div className="flex justify-center">
-        <div className="timelineBlack md:block hidden">
-          <ul className="text-base-100">
-            {items.map((item, index) => (
-              <li key={index} className="mb-12">
-                <div className={`containerBis ${index % 2 === 0 ? "right" : "left"}`}>
-                  <div className="content bg-base-content ring-offset-white ring-offset-1/2 ring-white/20 ring-1">
-                    <div className="flex items-center space-x-4 text-base-100">
-                      <Image
-                        src={"/assets/images/" + item.logo}
-                        alt="institution logo"
-                        className="w-14 text-white"
-                        width={56}
-                        height={56}
-                      />
-                      <div>
-                        <h4
-                          className="text-lg md:text-xl font-semibold text-base-100"
-                          dangerouslySetInnerHTML={{ __html: item.title }}
-                        ></h4>
-                        <span className="text-sm font-semibold">{item.period}</span>
-                      </div>
-                    </div>
-                    <p
-                      className="mt-2 text-lg text-left md:text-justify text-base-100"
-                      dangerouslySetInnerHTML={{ __html: item.description }}
-                    ></p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="md:hidden">
-          <ul className="list-none m-0 p-0 text-base-100">
-            {items.map((item, index) => (
-              <li key={index} className="mb-12">
-                <div className={`${index % 2 === 0 ? "right" : "left"}`}>
-                  <div className="content bg-base-content ring-offset-white ring-offset-1/2 ring-white/20 ring-1">
-                    <div className="flex items-center space-x-4">
-                      <Image
-                        src={"/assets/images/" + item.logo}
-                        alt="institution logo"
-                        className="w-14 text-white"
-                        width={56}
-                        height={56}
-                      />
-                      <div>
-                        <h4
-                          className="text-lg md:text-xl font-semibold"
-                          dangerouslySetInnerHTML={{ __html: item.title }}
-                        ></h4>
-                        <span className="text-sm font-semibold">{item.period}</span>
-                      </div>
-                    </div>
-                    <p
-                      className="mt-2 text-lg text-left md:text-justify"
-                      dangerouslySetInnerHTML={{ __html: item.description }}
-                    ></p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
+    <ol className="relative mx-auto max-w-3xl border-l border-line pl-0">
+      {items.map((item, index) => (
+        <li key={index} className="relative pl-8 md:pl-12 pb-10 last:pb-0">
+          {/* Node on the rail */}
+          <span
+            aria-hidden
+            className="absolute -left-[8px] top-7 h-4 w-4 rounded-full border-2 border-gold bg-canvas shadow-[0_0_12px_rgba(201,162,75,0.55)]"
+          />
+          <div className="group rounded-2xl border border-white/8 bg-surface p-6 shadow-luxe-sm transition-colors duration-300 hover:border-line">
+            <div className="flex items-center gap-4">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl logo-tile ring-1 ring-black/5 p-2.5">
+                <Image
+                  src={"/assets/images/" + item.logo}
+                  alt={`${item.title.split(" - ")[0]} logo`}
+                  className="object-contain max-h-full w-auto"
+                  width={48}
+                  height={48}
+                />
+              </span>
+              <div>
+                <h3
+                  className="font-display text-lg md:text-xl font-semibold leading-snug text-white"
+                  dangerouslySetInnerHTML={{ __html: item.title }}
+                />
+                <span className="text-xs uppercase tracking-[0.14em] text-gold">{item.period}</span>
+              </div>
+            </div>
+            <p
+              className="mt-4 text-[0.95rem] leading-relaxed text-ink/70"
+              dangerouslySetInnerHTML={{ __html: item.description }}
+            />
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 };
 

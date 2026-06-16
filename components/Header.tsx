@@ -10,7 +10,7 @@ import {
 import { EnvelopeIcon } from "@heroicons/react/24/solid";
 import { useOutsideClick } from "~~/hooks";
 import { useRouter } from "next/router";
-import { LinkedinLogo } from '~~/public/assets/svg/LinkedinLogo';
+import { LinkedinLogo } from "~~/public/assets/svg/LinkedinLogo";
 
 interface HeaderMenuLink {
   label: string;
@@ -47,31 +47,32 @@ export const menuLinks: HeaderMenuLink[] = [
 
 export const HeaderMenuLinks = () => {
   const router = useRouter();
-  const [isActive, setIsActive] = useState({
-    home: false,
-    asinfor: false,
-    investissements: false,
-    contact: false,
-  });
+  const [activePath, setActivePath] = useState<string>("/");
 
   useEffect(() => {
-    const path = router.pathname;
-    setIsActive({
-      home: path === "/",
-      asinfor: path === "/asinfor",
-      investissements: path === "/investissements",
-      contact: false, // Assuming contact is always on the main page
-    });
+    setActivePath(router.pathname);
   }, [router.pathname]);
+
+  const hrefForActive: Record<string, string> = {
+    home: "/",
+    investments: "/investments",
+    asinfor: "/asinfor",
+  };
 
   return (
     <>
       {menuLinks.map(({ label, section, icon, href }) => {
+        const isActive = hrefForActive[section] === activePath;
         const content = (
-          <span className={`${isActive[section as keyof typeof isActive] ? "text-accent-content underline decoration-sky-500 decoration-2" : ""
-            } hover:underline hover:decoration-sky-500 cursor-pointer py-1.5 px-3 text-sm rounded-full gap-2 grid grid-flow-col`}>
+          <span
+            className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded-full transition-colors duration-300 ${
+              isActive
+                ? "text-gold-soft"
+                : "text-ink/70 hover:text-gold-soft"
+            }`}
+          >
             {icon}
-            <span>{label}</span>
+            <span className="tracking-wide">{label}</span>
           </span>
         );
 
@@ -83,6 +84,7 @@ export const HeaderMenuLinks = () => {
               </Link>
             ) : (
               <span
+                className="cursor-pointer"
                 onClick={() => {
                   document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
                 }}
@@ -106,60 +108,74 @@ export const Header = () => {
   );
 
   return (
-    <div className="fixed top-0 navbar bg-base-100 min-h-0 flex-shrink-0 justify-between z-20 shadow-md shadow-secondary px-0 sm:px-2">
-      <div className="navbar-start w-auto ">
-        <div className="lg:hidden dropdown" ref={burgerMenuRef}>
-          <label
-            tabIndex={0}
-            className={`ml-1 btn btn-ghost ${isDrawerOpen ? "hover:underline hover:decoration-sky-500" : "hover:bg-white"}`}
-            onClick={() => {
-              setIsDrawerOpen(prevIsOpenState => !prevIsOpenState);
-            }}
-          >
-            <Bars3Icon className="h-1/2" />
-          </label>
-          {isDrawerOpen && (
-            <ul
+    <header className="fixed top-0 inset-x-0 z-30 border-b border-white/5 bg-canvas/80 backdrop-blur-md">
+      <div className="navbar min-h-0 flex-shrink-0 justify-between px-2 sm:px-4 max-w-[1180px] mx-auto">
+        <div className="navbar-start w-auto">
+          {/* Mobile burger */}
+          <div className="lg:hidden dropdown" ref={burgerMenuRef}>
+            <label
               tabIndex={0}
-              className="menu menu-compact dropdown-content mt-3 p-2 rounded-box w-52 bg-base-100 focus:bg-white"
-              onClick={() => {
-                setIsDrawerOpen(false);
-              }}
+              aria-label="Open navigation menu"
+              className="btn btn-ghost btn-sm text-ink hover:text-gold-soft"
+              onClick={() => setIsDrawerOpen(prev => !prev)}
             >
-              <HeaderMenuLinks />
-            </ul>
-          )}
-        </div>
-        <Link href="/" passHref className="hidden lg:flex items-center gap-2 ml-4 mr-6 shrink-0">
-          <div className="flex flex-col">
-            <span className="font-bold leading-tight">Laurent Balayre</span>
-            <span className="text-xs">Entrepreneur</span>
+              <Bars3Icon className="h-5 w-5" />
+            </label>
+            {isDrawerOpen && (
+              <ul
+                tabIndex={0}
+                className="menu menu-compact dropdown-content mt-3 p-2 rounded-box w-56 bg-surface border border-white/10 shadow-luxe"
+                onClick={() => setIsDrawerOpen(false)}
+              >
+                <HeaderMenuLinks />
+              </ul>
+            )}
           </div>
-        </Link>
-        <ul className="hidden lg:flex lg:flex-nowrap  menu-horizontal focus:bg-white px-1 gap-2">
-          <HeaderMenuLinks />
-        </ul>
+
+          {/* Brand */}
+          <Link
+            href="/"
+            passHref
+            aria-label="Laurent Balayre, home"
+            className="group flex items-center gap-3 ml-2 mr-6 shrink-0"
+          >
+            <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold/50 bg-gradient-to-b from-surface to-canvas transition-all duration-300 group-hover:border-gold group-hover:shadow-[0_0_16px_rgba(201,162,75,0.35)]">
+              <span className="font-display text-sm font-semibold leading-none tracking-tight text-gold-soft">LB</span>
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[1.02rem] font-semibold tracking-wide text-ink transition-colors duration-300 group-hover:text-white">
+                Laurent Balayre
+              </span>
+              <span className="mt-1 text-[0.58rem] uppercase tracking-[0.3em] text-muted transition-colors duration-300 group-hover:text-gold-soft/80">
+                Entrepreneur · Investor
+              </span>
+            </span>
+          </Link>
+
+          <ul className="hidden lg:flex lg:flex-nowrap items-center gap-1">
+            <HeaderMenuLinks />
+          </ul>
+        </div>
+
+        <div className="flex items-center gap-5 pr-2 sm:pr-4">
+          <a
+            href="mailto:laurent@balayre.com"
+            className="text-muted transition-colors hover:text-gold-soft"
+            aria-label="Email Laurent Balayre"
+          >
+            <EnvelopeIcon className="w-5 h-5" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/laurentbalayre/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted transition-colors hover:text-gold-soft"
+            aria-label="Laurent Balayre on LinkedIn"
+          >
+            <LinkedinLogo className="w-5 h-5" />
+          </a>
+        </div>
       </div>
-      <div className="flex text-center pr-10">
-        <a
-          href="mailto:laurent@balayre.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition flex text-primary-content hover:text-base-200 pr-10"
-          aria-label="Email of Laurent Balayre"
-        >
-          <EnvelopeIcon className="w-6 h-6" />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/laurentbalayre/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition flex text-primary-content hover:text-base-200"
-          aria-label="Linkedin of Laurent Balayre"
-        >
-          <LinkedinLogo className="w-6 h-6" />
-        </a>
-      </div>
-    </div>
+    </header>
   );
 };

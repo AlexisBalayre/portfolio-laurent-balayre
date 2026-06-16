@@ -1,7 +1,8 @@
-import React from 'react';
-import Image from 'next/image';
-import { MarketEvolutionChart, TeamEvolutionChart, RevenueEvolutionChart, SolutionSection, InternationalPresenceSection } from '~~/components/AsinforComponents';
-import { NextPage } from 'next';
+import React from "react";
+import Image from "next/image";
+import { MarketEvolutionChart, TeamEvolutionChart, RevenueEvolutionChart, SolutionSection, InternationalPresenceSection } from "~~/components/AsinforComponents";
+import { NextPage } from "next";
+import { PageSeo } from "~~/components/PageSeo";
 
 // Clients data
 const clients = [
@@ -29,115 +30,115 @@ const milestones = [
     { year: "2007-2008", title: "Integration and Legacy", event: "Integration of AS INFOR's teams into CEGID. Launch of the 'Cegid Retail' strategy, combining AS INFOR's expertise with CEGID's power to conquer new international markets." }
 ];
 
+const metrics = [
+    { value: "300", label: "Stores equipped in 1994" },
+    { value: "3500", label: "Sales points in 2000" },
+    { value: "9000", label: "Installations in 2007" },
+    { value: "€7.6M", label: "Revenue in 2007" },
+];
+
 const ASINFORContent: NextPage = () => {
     return (
-        <div className="pt-14 md:pt-20 w-full overflow-y-auto overflow-x-hidden bg-gray-50 text-gray-800">
-            <div className="container mx-auto px-4 pt-8">
-                {/* Title Section with Logo */}
-                <div className="text-center mb-16">
-                    <div className="flex justify-center items-center mb-6">
-                        <Image
-                            src="/assets/images/asinfor-logo.png"
-                            alt="Logo ASINFOR"
-                            width={200}
-                            height={100}
-                            className="mr-4"
-                        />
+        <div className="pt-28 md:pt-32 pb-24 w-full bg-canvas text-ink">
+            <PageSeo
+                title="AS INFOR: A Retail Tech Success Story | Laurent Balayre"
+                description="From 1994 to 2007, AS INFOR and its winShop suite equipped 6,000+ stores across 30 countries before its sale to Cegid. The story of Laurent Balayre's flagship company."
+                path="/asinfor"
+            />
+            <div className="max-w-[1180px] mx-auto px-6 pt-8">
+                {/* Title with logo */}
+                <div className="text-center mb-16 animate-rise d1">
+                    <div className="flex justify-center items-center mb-8">
+                        <span className="inline-flex items-center justify-center rounded-2xl logo-tile ring-1 ring-black/5 shadow-luxe-sm px-8 py-5">
+                            <Image src="/assets/images/asinfor-logo.png" alt="AS INFOR logo" width={180} height={90} className="object-contain" />
+                        </span>
                     </div>
-                    <h1 className="text-5xl font-extrabold mb-4 text-neutral">
-                        AS INFOR: A Retail Tech Success Story
+                    <p className="text-xs uppercase tracking-[0.34em] text-gold mb-5">1994 to 2007</p>
+                    <h1 className="font-display font-semibold text-5xl md:text-6xl text-white mb-5">
+                        A Retail Tech Success Story
                     </h1>
-                    <p className="text-xl max-w-3xl mx-auto text-gray-600 leading-relaxed">
-                        From 1994 to 2007, AS INFOR played a key role in advancing the retail industry by developing innovative software solutions. This entrepreneurial journey, initiated by Laurent Balayre, concluded with integration into the CEGID group.
+                    <p className="text-lg max-w-3xl mx-auto text-ink/70 leading-relaxed">
+                        From 1994 to 2007, AS INFOR played a key role in advancing the retail industry with
+                        innovative software solutions. This journey, initiated by Laurent Balayre, concluded
+                        with its integration into the CEGID group.
                     </p>
                 </div>
 
-                {/* Key Metrics Section */}
-                <div className="stats shadow w-full mb-16 bg-white">
-                    {[
-                        { value: "300", label: "stores equipped in 1994" },
-                        { value: "3500", label: "sales points in 2000" },
-                        { value: "9000", label: "installations in 2007" },
-                        { value: "€7.6M", label: "revenue in 2007" }
-                    ].map((metric, index) => (
-                        <div key={index} className="stat place-items-center">
-                            <div className="stat-value text-blue-600">{metric.value}</div>
-                            <div className="stat-desc text-gray-600">{metric.label}</div>
+                {/* Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 border-y border-line mb-20 animate-rise d2">
+                    {metrics.map((m, i) => (
+                        <div key={i} className={`py-9 px-4 text-center ${i < metrics.length - 1 ? "md:border-r border-white/5" : ""}`}>
+                            <div className="font-display text-4xl md:text-5xl text-white leading-none">{m.value}</div>
+                            <div className="text-[0.7rem] uppercase tracking-[0.16em] text-muted mt-3">{m.label}</div>
                         </div>
                     ))}
                 </div>
 
-                {/* Clients Grid */}
-                <div className="mb-16">
-                    <h2 className="text-3xl font-bold mb-8 text-center text-neutral">Our Clients</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                {/* Clients */}
+                <div className="mb-20">
+                    <h2 className="font-display font-semibold text-3xl md:text-4xl text-center text-white mb-10">Our Clients</h2>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
                         {clients.map((client, index) => (
                             <div
                                 key={index}
-                                className="cursor-pointer relative aspect-square bg-white rounded-lg p-4 flex items-center justify-center overflow-hidden group shadow-md hover:shadow-lg transition-shadow duration-300"
+                                className="group relative aspect-square rounded-xl overflow-hidden logo-tile ring-1 ring-black/5 shadow-luxe-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-luxe hover:ring-2 hover:ring-gold/50 cursor-pointer"
                             >
-                                <Image
-                                    src={client.logo}
-                                    alt={`Logo of ${client.name}`}
-                                    width={120}
-                                    height={120}
-                                    style={{ objectFit: 'contain' }}
-                                    className="transition-transform duration-300 group-hover:scale-110"
-                                />
-                                <div className="absolute inset-0 bg-blue-800 bg-opacity-90 flex items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <p className="text-sm text-center text-white">{client.description}</p>
+                                <div className="absolute inset-0 flex items-center justify-center p-5">
+                                    <Image
+                                        src={client.logo}
+                                        alt={`${client.name} logo`}
+                                        width={120}
+                                        height={120}
+                                        style={{ objectFit: "contain" }}
+                                        className="max-h-full w-auto transition-transform duration-300 group-hover:scale-105"
+                                    />
+                                </div>
+                                <div className="absolute inset-0 bg-canvas/95 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <h3 className="font-display font-semibold text-gold-soft mb-2">{client.name}</h3>
+                                    <p className="text-sm text-center text-ink/80 leading-snug">{client.description}</p>
                                 </div>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                {/* Solution Section */}
+                {/* Solution */}
                 <SolutionSection />
 
-                {/* History Section */}
-                <section className="mb-16">
-                    <h2 className="text-3xl font-bold mb-8 text-center text-neutral">The Journey of ASINFOR</h2>
+                {/* History */}
+                <section className="mb-20">
+                    <h2 className="font-display font-semibold text-3xl md:text-4xl text-center text-white mb-10">The Journey of ASINFOR</h2>
                     <div className="space-y-4">
                         {milestones.map((milestone, index) => (
-                            <div key={index} className="card bg-white shadow-xl hover:shadow-2xl transition-shadow duration-300">
-                                <div className="card-body">
-                                    <div className="flex justify-between items-center mb-2">
-                                        <h3 className="card-title text-blue-600">{milestone.year}</h3>
-                                        <span className="text-sm font-semibold text-gray-500">{milestone.title}</span>
-                                    </div>
-                                    <p className="text-gray-700">{milestone.event}</p>
+                            <div key={index} className="rounded-2xl border border-white/8 bg-surface p-6 transition-colors duration-300 hover:border-line">
+                                <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
+                                    <h3 className="font-display text-xl text-gold-soft">{milestone.year}</h3>
+                                    <span className="text-xs uppercase tracking-[0.14em] text-muted">{milestone.title}</span>
                                 </div>
+                                <p className="text-ink/70 leading-relaxed">{milestone.event}</p>
                             </div>
                         ))}
                     </div>
                 </section>
 
-
-                {/* International Presence Section */}
+                {/* International presence */}
                 <InternationalPresenceSection />
 
-                {/* Growth Section */}
-                <section className="mb-16">
-                    <h2 className="text-3xl font-bold mb-8 text-center text-neutral">Company Growth</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="card bg-white shadow-xl">
-                            <div className="card-body">
-                                <h3 className="card-title text-blue-600">Market Presence</h3>
-                                <MarketEvolutionChart />
-                            </div>
+                {/* Growth */}
+                <section className="mb-8">
+                    <h2 className="font-display font-semibold text-3xl md:text-4xl text-center text-white mb-10">Company Growth</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="rounded-2xl border border-white/8 bg-surface p-6">
+                            <h3 className="font-display text-xl text-gold-soft mb-4">Market Presence</h3>
+                            <MarketEvolutionChart />
                         </div>
-                        <div className="card bg-white shadow-xl">
-                            <div className="card-body">
-                                <h3 className="card-title text-blue-600">Team Evolution</h3>
-                                <TeamEvolutionChart />
-                            </div>
+                        <div className="rounded-2xl border border-white/8 bg-surface p-6">
+                            <h3 className="font-display text-xl text-gold-soft mb-4">Team Evolution</h3>
+                            <TeamEvolutionChart />
                         </div>
-                        <div className="card bg-white shadow-xl md:col-span-2">
-                            <div className="card-body">
-                                <h3 className="card-title text-blue-600">Revenue Growth</h3>
-                                <RevenueEvolutionChart />
-                            </div>
+                        <div className="rounded-2xl border border-white/8 bg-surface p-6 md:col-span-2">
+                            <h3 className="font-display text-xl text-gold-soft mb-4">Revenue Growth</h3>
+                            <RevenueEvolutionChart />
                         </div>
                     </div>
                 </section>

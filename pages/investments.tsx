@@ -1,8 +1,8 @@
 import React from "react";
-import Head from "next/head";
 import Image from "next/image";
-import { FaTrophy, FaChartLine, FaHandshake } from 'react-icons/fa';
+import { FaTrophy, FaChartLine, FaHandshake } from "react-icons/fa";
 import { PerformancesSection } from "~~/components/PerformancesSection";
+import { PageSeo } from "~~/components/PageSeo";
 
 const InvestmentsPage = () => {
     const investments = [
@@ -40,11 +40,8 @@ const InvestmentsPage = () => {
             logo: "/assets/images/asinfor-logo.png",
             description: "Software editor for retail management, acquired by Cegid.",
             highlight: "Successful exit",
-            icon: <FaHandshake className="text-green-500 text-2xl" />,
-            acquirer: {
-                name: "Cegid",
-                logo: "/assets/images/cegid.png"
-            }
+            icon: <FaHandshake className="text-success text-2xl" />,
+            acquirer: { name: "Cegid", logo: "/assets/images/cegid.png" }
         },
         {
             name: "SQUARE CLOCK",
@@ -52,11 +49,8 @@ const InvestmentsPage = () => {
             logo: "/assets/images/square-clock.jpg",
             description: "Time management solution for companies.",
             highlight: "Successful exit",
-            icon: <FaHandshake className="text-green-500 text-2xl" />,
-            acquirer: {
-                name: "Dassault Systèmes",
-                logo: "/assets/images/Dassault-Systeme.png"
-            }
+            icon: <FaHandshake className="text-success text-2xl" />,
+            acquirer: { name: "Dassault Systèmes", logo: "/assets/images/Dassault-Systeme.png" }
         },
         {
             name: "SaasValue",
@@ -64,11 +58,8 @@ const InvestmentsPage = () => {
             logo: "/assets/images/saasvalue.jpg",
             description: "SaaS performance analytics.",
             highlight: "Successful exit",
-            icon: <FaHandshake className="text-green-500 text-2xl" />,
-            acquirer: {
-                name: "Forwork",
-                logo: "/assets/images/ForWork.png"
-            }
+            icon: <FaHandshake className="text-success text-2xl" />,
+            acquirer: { name: "Forwork", logo: "/assets/images/ForWork.png" }
         },
         {
             name: "Lady Cookie",
@@ -76,11 +67,8 @@ const InvestmentsPage = () => {
             logo: "/assets/images/ladycookies.jpg",
             description: "High-end artisanal cookie brand.",
             highlight: "Successful exit",
-            icon: <FaChartLine className="text-blue-500 text-2xl" />,
-            acquirer: {
-                name: "La Fabrique Cookies",
-                logo: "/assets/images/La Fabrique Cookie.png"
-            }
+            icon: <FaChartLine className="text-gold-soft text-2xl" />,
+            acquirer: { name: "La Fabrique Cookies", logo: "/assets/images/La Fabrique Cookie.png" }
         },
         {
             name: "Joli'moi",
@@ -88,11 +76,8 @@ const InvestmentsPage = () => {
             logo: "/assets/images/jolimoi.png",
             description: "Personalized cosmetics platform.",
             highlight: "Successful exit",
-            icon: <FaHandshake className="text-green-500 text-2xl" />,
-            acquirer: {
-                name: "Groupe Rocher",
-                logo: "/assets/images/Groupe-Rocher.png"
-            }
+            icon: <FaHandshake className="text-success text-2xl" />,
+            acquirer: { name: "Groupe Rocher", logo: "/assets/images/Groupe-Rocher.png" }
         },
         {
             name: "ContentSquare",
@@ -100,73 +85,81 @@ const InvestmentsPage = () => {
             logo: "/assets/images/CS.png",
             description: "Digital experience analytics platform.",
             highlight: "$600M Series F in 2023",
-            icon: <FaTrophy className="text-yellow-400 text-2xl" />,
+            icon: <FaTrophy className="text-gold text-2xl" />,
         },
     ];
 
+    const metrics = [
+        { value: "34", label: "Years of experience" },
+        { value: "25+", label: "Companies supported" },
+        { value: "5", label: "Successful exits" },
+        { value: "1", label: "Unicorn (Contentsquare)" },
+    ];
+
     return (
-        <div className="pt-14 md:pt-20 w-full overflow-y-auto overflow-x-hidden bg-gray-50 text-gray-800">
-            <Head>
-                <title>Laurent Balayre&apos;s investments</title>
-            </Head>
-            <div className="container mx-auto px-4 pt-8">
-                {/* Title Section */}
-                <div className="text-center mb-16">
-                    <h1 className="text-5xl font-extrabold mb-4 text-neutral">
-                        34 years of innovation and investment
+        <div className="pt-28 md:pt-32 pb-24 w-full bg-canvas text-ink">
+            <PageSeo
+                title="Investments | Laurent Balayre"
+                description="34 years of innovation and investment: explore Laurent Balayre's portfolio of 25+ companies, from AS INFOR to Contentsquare, including five successful exits."
+                path="/investments"
+            />
+            <div className="max-w-[1180px] mx-auto px-6 pt-8">
+                {/* Title */}
+                <div className="text-center mb-16 animate-rise d1">
+                    <p className="text-xs uppercase tracking-[0.34em] text-gold mb-5">Portfolio</p>
+                    <h1 className="font-display font-semibold text-5xl md:text-6xl text-white mb-5">
+                        34 years of innovation<br />and investment
                     </h1>
-                    <p className="text-xl max-w-3xl mx-auto text-gray-600 leading-relaxed">
-                        From 1990 to the present day, Laurent Balayre has contributed to the evolution of the technological and entrepreneurial landscape through his numerous investments and company creations.
+                    <p className="text-lg max-w-3xl mx-auto text-ink/70 leading-relaxed">
+                        From 1990 to the present day, Laurent Balayre has shaped the technological and
+                        entrepreneurial landscape through his investments and the companies he has built.
                     </p>
                 </div>
 
-                {/* Key Metrics Section */}
-                <div className="stats shadow w-full mb-16 bg-white">
-                    {[
-                        { value: "34", label: "years of experience" },
-                        { value: "25+", label: "companies supported" },
-                        { value: "5", label: "successful exits" },
-                        { value: "1", label: "unicorn (ContentSquare)" }
-                    ].map((metric, index) => (
-                        <div key={index} className="stat place-items-center">
-                            <div className="stat-value text-blue-600">{metric.value}</div>
-                            <div className="stat-desc text-gray-600">{metric.label}</div>
+                {/* Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 border-y border-line mb-20 animate-rise d2">
+                    {metrics.map((m, i) => (
+                        <div key={i} className={`py-9 px-4 text-center ${i < metrics.length - 1 ? "md:border-r border-white/5" : ""}`}>
+                            <div className="font-display text-4xl md:text-5xl text-white leading-none">{m.value}</div>
+                            <div className="text-[0.7rem] uppercase tracking-[0.16em] text-muted mt-3">{m.label}</div>
                         </div>
                     ))}
                 </div>
 
-                {/* Investments Grid */}
-                <div className="mb-16">
-                    <h2 className="text-4xl font-bold text-center mb-8">Investment Portfolio</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                {/* Grid */}
+                <div className="mb-20">
+                    <h2 className="font-display font-semibold text-3xl md:text-4xl text-center text-white mb-10">
+                        Investment Portfolio
+                    </h2>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
                         {investments.map((investment, index) => (
                             <div
                                 key={index}
-                                className="relative aspect-square bg-white rounded-lg p-4 flex items-center justify-center overflow-hidden group shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+                                className="group relative aspect-square rounded-xl overflow-hidden logo-tile ring-1 ring-black/5 shadow-luxe-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-luxe hover:ring-2 hover:ring-gold/50 cursor-pointer"
                             >
-                                <Image
-                                    src={investment.logo}
-                                    alt={`Logo de ${investment.name}`}
-                                    width={120}
-                                    height={120}
-                                    style={{ objectFit: "contain" }}
-                                    className="transition-transform duration-300 group-hover:scale-110"
-                                />
-                                <div className="absolute inset-0 bg-blue-800 bg-opacity-90 flex items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div className="text-sm text-center text-white">
-                                        <h3 className="font-bold mb-2">{investment.name}</h3>
-                                        <p>{investment.year}</p>
-                                        <p>{investment.description}</p>
-                                    </div>
+                                <div className="absolute inset-0 flex items-center justify-center p-5">
+                                    <Image
+                                        src={investment.logo}
+                                        alt={`${investment.name} logo`}
+                                        width={120}
+                                        height={120}
+                                        style={{ objectFit: "contain" }}
+                                        className="max-h-full w-auto transition-transform duration-300 group-hover:scale-105"
+                                    />
+                                </div>
+                                <span className="absolute top-2 right-2.5 text-[0.62rem] font-medium text-black/35">{investment.year}</span>
+                                <div className="absolute inset-0 bg-canvas/95 flex flex-col items-center justify-center p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <h3 className="font-display font-semibold text-gold-soft mb-1">{investment.name}</h3>
+                                    <p className="text-xs text-muted mb-2">{investment.year}</p>
+                                    <p className="text-sm text-center text-ink/80 leading-snug">{investment.description}</p>
                                 </div>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                {/* Success Stories Section */}
+                {/* Success stories */}
                 <PerformancesSection successStories={successStories} />
-
             </div>
         </div>
     );
