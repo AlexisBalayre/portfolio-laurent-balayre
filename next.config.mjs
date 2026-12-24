@@ -21,6 +21,10 @@ const csp = [
     "upgrade-insecure-requests",
 ].join("; ");
 
+const travelCsp = csp
+    .replace("style-src 'self'", "style-src 'self' https://fonts.googleapis.com")
+    .replace("font-src 'self'", "font-src 'self' https://fonts.gstatic.com");
+
 const securityHeaders = [
     { key: "Content-Security-Policy", value: csp },
     { key: "X-Frame-Options", value: "DENY" },
@@ -62,6 +66,11 @@ const nextConfig = {
                 source: "/travel",
                 destination: "https://carnets-de-route.vercel.app/",
             },
+            // The journal links its roadbooks relatively, so from /travel they land here.
+            {
+                source: "/roadbooks/:path*",
+                destination: "https://carnets-de-route.vercel.app/roadbooks/:path*",
+            },
         ];
     },
     async headers() {
@@ -69,6 +78,11 @@ const nextConfig = {
             {
                 source: "/:path*",
                 headers: securityHeaders,
+            },
+            // The journal loads Google Fonts. A later rule wins for the same header.
+            {
+                source: "/travel",
+                headers: [{ key: "Content-Security-Policy", value: travelCsp }],
             },
         ];
     },
