@@ -55,6 +55,15 @@ const nextConfig = {
             { protocol: 'https', hostname: 'laurent.balayre.com' },
         ],
     },
+    // The travel journal is its own Vercel project, a single self-contained page.
+    async rewrites() {
+        return [
+            {
+                source: "/travel",
+                destination: "https://carnets-de-route.vercel.app/",
+            },
+        ];
+    },
     async headers() {
         return [
             {
